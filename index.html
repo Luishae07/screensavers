@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screensavers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0a0a10; color: #f0f0f5; font-family: -apple-system, BlinkMacSystemFont, sans-serif; overflow: hidden; }
+
+  #gallery {
+    height: 100%; overflow-y: auto; padding: 40px 20px 60px;
+    background: radial-gradient(1200px 800px at 20% -10%, #171728 0%, #0a0a10 55%);
+  }
+  #gallery h1 { text-align: center; font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  #gallery .sub { text-align: center; color: #8f8fa8; font-size: 13px; margin-bottom: 34px; }
+  #grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; max-width: 1100px; margin: 0 auto;
+  }
+  .card {
+    background: rgba(255,255,255,0.03); border: 1px solid #212134; border-radius: 14px;
+    padding: 0; cursor: pointer; overflow: hidden; transition: transform .15s ease, border-color .15s ease;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #7aa2ff; }
+  .card canvas { width: 100%; height: 130px; display: block; background: #000; }
+  .card .label {
+    padding: 12px 14px; font-size: 13.5px; font-weight: 700;
+  }
+  .card .label span { display: block; font-size: 11px; font-weight: 500; color: #8f8fa8; margin-top: 2px; }
+
+  #stage { position: fixed; inset: 0; display: none; background: #000; z-index: 10; }
+  #stage canvas { width: 100%; height: 100%; display: block; }
+  #exitHint {
+    position: absolute; top: 16px; left: 16px; z-index: 11; color: #fff8;
+    font-size: 12px; padding: 6px 12px; background: rgba(0,0,0,0.4); border-radius: 999px;
+    pointer-events: none; transition: opacity .3s ease;
+  }
+</style>
+</head>
+<body>
+
+  <div id="gallery">
+    <h1>🖥️ Screensavers</h1>
+    <div class="sub">A collection of screensavers, rebuilt in canvas. Click one to run it fullscreen.</div>
+    <div id="grid"></div>
+  </div>
+
+  <div id="stage">
+    <canvas id="stageCanvas"></canvas>
+    <div id="exitHint">Click or press Esc to exit</div>
+  </div>
+
+<script src="savers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
